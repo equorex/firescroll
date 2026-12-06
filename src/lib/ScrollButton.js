@@ -8,14 +8,27 @@ class ScrollButton {
             throw new TypeError("scrollButtonArrowIcon must be instance of ScrollButtonArrowIcon");
         }
         this._scrollButtonArrowIcon = scrollButtonArrowIcon;
+        this._theme = Constant.THEME_LIGHT;
+        this._displayState = ScrollButton.DISPLAY_STATE_DISABLE;
         this._element = this._buildElement();
     }
 
     setDisplayState(displayState) {
-        if (displayState === ScrollButton.DISPLAY_STATE_ACTIVE) {
-            this._element.style.background = "#41dc00"
+        this._displayState = displayState;
+        this._applyBackground();
+    }
+
+    applyTheme(theme) {
+        this._theme = theme;
+        this._element.style.borderColor = theme.borderColor;
+        this._applyBackground();
+    }
+
+    _applyBackground() {
+        if (this._displayState === ScrollButton.DISPLAY_STATE_ACTIVE) {
+            this._element.style.background = "#41dc00";
         } else {
-            this._element.style.background = "#eee"
+            this._element.style.background = this._theme.buttonBackground;
         }
     }
 
@@ -38,19 +51,14 @@ class ScrollButton {
         let element = document.createElement('div');
         element.style.width = '48px';
         element.style.height = '48px';
-        element.style.border = '1px solid #ccc';
+        element.style.border = '1px solid ' + this._theme.borderColor;
         element.style.borderRadius = '10px';
         element.style.cursor = 'pointer';
-        element.style.background = '#eee';
-        element.insertAdjacentElement('beforeend', this._wrapIcon(this._scrollButtonArrowIcon.getElement(), {lineHeight: '48px'}));
+        element.style.background = this._theme.buttonBackground;
+        element.style.display = 'flex';
+        element.style.alignItems = 'center';
+        element.style.justifyContent = 'center';
+        element.insertAdjacentElement('beforeend', this._scrollButtonArrowIcon.getElement());
         return element;
-    }
-
-    _wrapIcon(element, style) {
-        let div = document.createElement('div');
-        div.style.textAlign = 'center';
-        div.style.lineHeight = style.lineHeight;
-        div.insertAdjacentElement('beforeend', element);
-        return div;
     }
 }

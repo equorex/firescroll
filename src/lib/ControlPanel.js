@@ -15,6 +15,10 @@ class ControlPanel {
         return this._container;
     }
 
+    applyTheme(theme) {
+        this._container.applyTheme(theme);
+    }
+
     setState(state) {
         if (!(state instanceof ControlPanelState)) {
             throw new TypeError("state must be instance of ControlPanelState");

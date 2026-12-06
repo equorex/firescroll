@@ -28,7 +28,18 @@ class Firescroll {
         this._isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
         this._contextMenuElement = null;
         this._suppressNextClick = false;
+        this._theme = Constant.THEME_LIGHT;
+        this._themeDetector = new ThemeDetector();
+        this._initTheme();
         this._initMessageListener();
+    }
+
+    _initTheme() {
+        let that = this;
+        this._themeDetector.onChange(function(isDark) {
+            that._theme = isDark ? Constant.THEME_DARK : Constant.THEME_LIGHT;
+            that._firescrollControlPanel.applyTheme(that._theme);
+        });
     }
 
     init(element) {
@@ -158,8 +169,8 @@ class Firescroll {
         let menu = document.createElement('div');
         menu.style.position = 'fixed';
         menu.style.zIndex = '10001';
-        menu.style.background = '#F8F8F8FF';
-        menu.style.border = '1px solid #ccc';
+        menu.style.background = this._theme.containerBackground;
+        menu.style.border = '1px solid ' + this._theme.borderColor;
         menu.style.borderRadius = '8px';
         menu.style.padding = '4px';
         menu.style.boxShadow = '0 2px 8px rgba(0,0,0,0.3)';
@@ -167,7 +178,7 @@ class Firescroll {
         button.textContent = 'Hide on current domain';
         button.style.padding = '8px 12px';
         button.style.fontSize = '13px';
-        button.style.color = '#333';
+        button.style.color = this._theme.textColor;
         button.style.cursor = 'pointer';
         button.style.userSelect = 'none';
         button.style.whiteSpace = 'nowrap';

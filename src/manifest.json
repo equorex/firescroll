@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Firescroll",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "description": "Auto scroll for pages",
   "permissions": ["storage", "activeTab"],
   "browser_specific_settings": {
@@ -44,6 +44,7 @@
         "lib/HalfSkipButtonSubArrowIcon.js",
         "lib/ScrollButton.js",
         "lib/ScrollButtonArrowIcon.js",
+        "lib/ThemeDetector.js",
         "main.js"
       ]
     }

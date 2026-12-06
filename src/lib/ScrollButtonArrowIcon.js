@@ -5,17 +5,31 @@ class ScrollButtonArrowIcon {
     static get DISPLAY_STATE_ACTIVE_AGGRESSIVE() { return 2 };
 
     constructor() {
+        this._displayState = ScrollButtonArrowIcon.DISPLAY_STATE_DISABLE;
+        this._disabledColor = '#aaa';
         this._element = this._buildElement();
     }
 
     setDisplayState(displayState) {
+        this._displayState = displayState;
         if (displayState === ScrollButtonArrowIcon.DISPLAY_STATE_DISABLE) {
-            this._element.style.borderColor = "#aaa";
+            this.setColor(this._disabledColor);
         } else if (displayState === ScrollButtonArrowIcon.DISPLAY_STATE_ACTIVE) {
-            this._element.style.borderColor = "#ff9b0e";
+            this.setColor("#ff9b0e");
         } else if (displayState === ScrollButtonArrowIcon.DISPLAY_STATE_ACTIVE_AGGRESSIVE) {
-            this._element.style.borderColor = "#c90000";
+            this.setColor("#c90000");
         }
+    }
+
+    setDisabledColor(color) {
+        this._disabledColor = color;
+        if (this._displayState === ScrollButtonArrowIcon.DISPLAY_STATE_DISABLE) {
+            this.setColor(color);
+        }
+    }
+
+    setColor(color) {
+        this._element.setAttribute('stroke', color);
     }
 
     getElement() {
@@ -23,12 +37,17 @@ class ScrollButtonArrowIcon {
     }
 
     _buildElement() {
-        let element = document.createElement('span');
-        element.style.border = 'solid #aaa';
-        element.style.borderWidth = '0 6px 6px 0';
-        element.style.display = 'inline-block';
-        element.style.padding = '8px';
-        element.style.transform = 'rotate(45deg)';
+        let element = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        element.setAttribute('width', '24');
+        element.setAttribute('height', '24');
+        element.setAttribute('viewBox', '0 0 24 24');
+        element.setAttribute('fill', 'none');
+        element.setAttribute('stroke', '#aaa');
+        element.setAttribute('stroke-width', '3');
+        element.style.display = 'block';
+        let path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M5 9l7 7 7-7');
+        element.insertAdjacentElement('beforeend', path);
         return element;
     }
 }

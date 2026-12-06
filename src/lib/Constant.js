@@ -11,4 +11,24 @@ class Constant {
     static get FIRESCROLL_EXCLUDED_DOMAINS_OPTION_NAME() { return 'firescrollExcludedDomains' };
     static get DRAGGING_STATE_TIMEOUT() { return 100 };
     static get LONG_PRESS_TIMEOUT() { return 3000 };
+    static get THEME_LIGHT() {
+        return {
+            buttonBackground: '#eee',
+            halfSkipButtonBackground: '#f5f5f5',
+            containerBackground: '#F8F8F8FF',
+            borderColor: '#ccc',
+            arrowColor: '#aaa',
+            textColor: '#333'
+        };
+    };
+    static get THEME_DARK() {
+        return {
+            buttonBackground: '#3a3a3a',
+            halfSkipButtonBackground: '#2b2b2b',
+            containerBackground: '#2b2b2b',
+            borderColor: '#555',
+            arrowColor: '#bbb',
+            textColor: '#ddd'
+        };
+    };
 }

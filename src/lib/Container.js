@@ -39,6 +39,12 @@ class Container {
         return this._draggingState;
     }
 
+    applyTheme(theme) {
+        this._scrollButton.applyTheme(theme);
+        this._scrollButton.getScrollButtonArrowIconElement().setDisabledColor(theme.arrowColor);
+        this._controlContainer.applyTheme(theme);
+    }
+
     addElementTo(element) {
         element.insertAdjacentElement('beforeend', this._element);
     }
