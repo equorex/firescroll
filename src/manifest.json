@@ -7,7 +7,8 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "vam80@mail.ru",
-      "strict_min_version": "80.0"
+      "strict_min_version": "80.0",
+      "data_collection_permissions": []
     },
     "gecko_android": {
       "strict_min_version": "113.0"
