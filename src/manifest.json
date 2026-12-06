@@ -7,11 +7,13 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "vam80@mail.ru",
-      "strict_min_version": "80.0",
-      "data_collection_permissions": []
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     },
     "gecko_android": {
-      "strict_min_version": "113.0"
+      "strict_min_version": "142.0"
     }
   },
   "icons": {
